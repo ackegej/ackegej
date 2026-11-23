@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#0b0a12}svg{display:block}</style></head><body>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#08070d"/><stop offset=".45" stop-color="#17131f"/><stop offset=".62" stop-color="#3b2b2f"/><stop offset=".7" stop-color="#5b4033"/></linearGradient>
+ <radialGradient id="moonglow"><stop offset="0" stop-color="#f6e7c1" stop-opacity=".55"/><stop offset="1" stop-color="#f6e7c1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2027"/><stop offset="1" stop-color="#0c0a10"/></linearGradient>
+ <linearGradient id="street" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16121a"/><stop offset="1" stop-color="#070609"/></linearGradient>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2e22"/><stop offset=".5" stop-color="#d48a45"/><stop offset="1" stop-color="#f4dca0"/></linearGradient>
+ <linearGradient id="bldg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d1824"/><stop offset=".5" stop-color="#2b2431"/><stop offset="1" stop-color="#14111a"/></linearGradient>
+ <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a8" stop-opacity=".9"/><stop offset=".35" stop-color="#3a3140"/><stop offset="1" stop-color="#16131b"/></linearGradient>
+ <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b673" stop-opacity=".55"/><stop offset="1" stop-color="#e7b673" stop-opacity="0"/></linearGradient>
+ <radialGradient id="disc"><stop offset="0" stop-color="#1c1720"/><stop offset="1" stop-color="#0b090f"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="#f3dfae" stop-opacity=".35"/><stop offset="1" stop-color="#f3dfae" stop-opacity="0"/></radialGradient>
+ <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .95  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .09 0"/></filter>
+ <path id="ring" d="M960,470 m-174,0 a174,174 0 1,1 348,0 a174,174 0 1,1 -348,0"/>
+</defs>
+
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<g fill="#f4e6c4" id="stars"></g>
+<circle cx="380" cy="210" r="260" fill="url(#moonglow)"/>
+<circle cx="380" cy="210" r="88" fill="#f3e3bd"/>
+<circle cx="350" cy="190" r="14" fill="#e2cf9f" opacity=".6"/><circle cx="410" cy="240" r="10" fill="#e2cf9f" opacity=".6"/>
+
+<g fill="#120f17" id="sky1"></g>
+<g fill="#e9b96f" id="skywin" opacity=".85"></g>
+
+<rect y="640" width="1920" height="130" fill="url(#water)"/>
+<g fill="#f3e3bd" opacity=".55">
+ <rect x="330" y="655" width="100" height="3" rx="1.5"/><rect x="345" y="672" width="70" height="3" rx="1.5"/><rect x="355" y="690" width="50" height="2" rx="1"/><rect x="365" y="708" width="30" height="2" rx="1"/><rect x="372" y="724" width="16" height="2" rx="1"/></g>
+
+<rect y="760" width="1920" height="320" fill="url(#street)"/>
+<rect y="756" width="1920" height="6" fill="#2a232c"/>
+
+<!-- CLUB BUILDING -->
+<g>
+ <path d="M1180,800 L1180,330 Q1180,250 1260,250 L1920,250 L1920,800 Z" fill="url(#bldg)"/>
+ <path d="M1180,330 Q1180,250 1260,250 L1290,250 Q1215,255 1212,330 L1212,800 L1180,800Z" fill="#e9d6a8" opacity=".35"/>
+ <rect x="1380" y="170" width="300" height="90" fill="#1f1a26"/>
+ <rect x="1430" y="110" width="200" height="70" fill="#1b1721"/>
+ <rect x="1470" y="30" width="22" height="240" rx="11" fill="url(#fin)"/>
+ <rect x="1520" y="0" width="22" height="270" rx="11" fill="url(#fin)"/>
+ <rect x="1570" y="30" width="22" height="240" rx="11" fill="url(#fin)"/>
+ <rect x="1180" y="300" width="740" height="6" fill="#e9d6a8" opacity=".5"/>
+ <path d="M1250,760 L1250,420 Q1250,350 1330,350 L1420,350 Q1490,350 1490,420 L1490,760Z" fill="url(#win)"/>
+ <path d="M1700,760 L1700,420 Q1700,350 1780,350 L1920,350 L1920,760Z" fill="url(#win)"/>
+ <g fill="#fff4d0">
+  <circle cx="1290" cy="395" r="3"/><circle cx="1340" cy="385" r="3"/><circle cx="1395" cy="390" r="3"/><circle cx="1450" cy="400" r="3"/>
+  <circle cx="1750" cy="395" r="3"/><circle cx="1800" cy="385" r="3"/><circle cx="1855" cy="392" r="3"/><circle cx="1900" cy="388" r="3"/></g>
+ <!-- bass player -->
+ <g fill="#1a0f12">
+  <circle cx="1330" cy="560" r="20"/>
+  <path d="M1305,585 Q1330,575 1355,585 L1362,700 L1298,700Z"/>
+  <path d="M1300,700 L1300,760 L1318,760 L1322,700Z M1338,700 L1342,760 L1360,760 L1360,700Z"/>
+  <path d="M1395,500 L1400,500 L1402,600 Q1440,610 1432,650 Q1428,668 1440,690 Q1452,740 1400,755 Q1350,740 1362,690 Q1374,668 1368,650 Q1360,610 1398,600Z"/>
+  <path d="M1350,620 L1395,640 L1392,648 L1348,630Z"/>
+  <path d="M1250,700 L1250,760 L1290,760 L1290,705Z" opacity=".8"/>
+ </g>
+ <!-- saxophonist -->
+ <g fill="#1a0f12">
+  <circle cx="1800" cy="545" r="21"/>
+  <path d="M1772,572 Q1800,562 1828,572 L1836,700 L1766,700Z"/>
+  <path d="M1772,700 L1776,760 L1794,760 L1796,700Z M1806,700 L1808,760 L1826,760 L1830,700Z"/>
+  <path d="M1822,560 L1850,575 L1862,660 Q1866,690 1845,695 Q1825,698 1822,680 L1830,676 Q1836,686 1844,684 Q1852,680 1848,660 L1838,585 L1820,568Z"/>
+  <path d="M1760,595 L1830,640 L1826,648 L1756,605Z"/>
+  <rect x="1880" y="560" width="4" height="200"/><ellipse cx="1882" cy="555" rx="8" ry="11"/>
+ </g>
+ <rect x="1540" y="560" width="110" height="200" fill="#e4a95c"/>
+ <rect x="1593" y="560" width="4" height="200" fill="#5a3324"/>
+ <path d="M1510,545 L1680,545 L1666,520 L1524,520Z" fill="#e9d6a8"/>
+ <rect x="1510" y="545" width="170" height="8" fill="#9b7a4e"/>
+ <rect x="1545" y="380" width="100" height="120" rx="8" fill="#14111a" stroke="#f1dfae" stroke-width="3"/>
+ <text x="1595" y="455" text-anchor="middle" font-family="Limelight" font-size="40" fill="#f6e5bb">JAZZ</text>
+ <g fill="#f6e5bb"><circle cx="1558" cy="392" r="3"/><circle cx="1632" cy="392" r="3"/><circle cx="1558" cy="488" r="3"/><circle cx="1632" cy="488" r="3"/></g>
+</g>
+<path d="M1250,762 L1490,762 L1520,900 L1200,900Z" fill="url(#reflect)"/>
+<path d="M1700,762 L1920,762 L1920,900 L1680,900Z" fill="url(#reflect)"/>
+<path d="M1540,762 L1650,762 L1680,960 L1520,960Z" fill="url(#reflect)"/>
+
+<!-- street lamp -->
+<g>
+ <circle cx="660" cy="560" r="120" fill="url(#halo)"/>
+ <rect x="656" y="575" width="8" height="190" fill="#0c0a0f"/>
+ <path d="M640,575 L680,575 L672,545 L648,545Z" fill="#0c0a0f"/>
+ <rect x="648" y="548" width="24" height="24" fill="#f6e4b4"/>
+ <rect x="645" y="540" width="30" height="6" fill="#0c0a0f"/>
+ <ellipse cx="660" cy="790" rx="90" ry="8" fill="#f3dfae" opacity=".18"/>
+</g>
+
+<!-- vintage car -->
+<g>
+ <ellipse cx="1500" cy="935" rx="300" ry="22" fill="#000" opacity=".6"/>
+ <g transform="translate(0,30)">
+ <path d="M1215,895 L1215,850 Q1220,820 1270,812 L1360,806 Q1395,745 1470,738 L1570,738 Q1635,742 1665,800 L1740,810 Q1790,818 1795,855 L1795,895Z" fill="#0f0c13"/>
+ <path d="M1270,812 L1360,806 Q1395,745 1470,738 L1570,738 Q1635,742 1665,800 L1740,810 Q1790,818 1795,855" fill="none" stroke="#f1dcaa" stroke-width="3" opacity=".75"/>
+ <path d="M1385,804 Q1410,758 1470,752 L1510,752 L1510,804Z M1525,752 L1565,752 Q1620,756 1640,804 L1525,804Z" fill="#e6ac62" opacity=".55"/>
+ <rect x="1220" y="852" width="575" height="4" fill="#d9c493" opacity=".5"/>
+ <circle cx="1330" cy="895" r="40" fill="#09070b" stroke="#2c2530" stroke-width="6"/><circle cx="1330" cy="895" r="16" fill="#d8c39a"/>
+ <circle cx="1685" cy="895" r="40" fill="#09070b" stroke="#2c2530" stroke-width="6"/><circle cx="1685" cy="895" r="16" fill="#d8c39a"/>
+ <ellipse cx="1788" cy="842" rx="9" ry="7" fill="#fff0c4"/>
+ <path d="M1795,842 L1920,820 L1920,870Z" fill="#fff0c4" opacity=".12"/>
+ </g>
+</g>
+
+<!-- foreground silhouette -->
+<g fill="#060508">
+ <g id="rail"></g>
+ <path d="M160,1080 Q150,700 210,420 L226,422 Q178,700 190,1080Z"/>
+ <g transform="translate(218,420)">
+  <path d="M0,0 Q-120,-40 -230,40 Q-120,-10 0,8Z"/><path d="M0,0 Q-90,-110 -200,-110 Q-90,-80 0,10Z"/>
+  <path d="M0,0 Q20,-140 110,-180 Q40,-120 6,8Z"/><path d="M0,0 Q130,-60 240,10 Q130,-30 4,10Z"/>
+  <path d="M0,0 Q100,30 170,140 Q90,50 0,12Z"/><path d="M0,0 Q-80,40 -130,150 Q-60,50 -2,12Z"/>
+ </g>
+ <path d="M0,1080 L0,860 Q60,900 70,1080Z M40,1080 Q120,880 220,860 Q130,920 90,1080Z"/>
+</g>
+
+<g filter="url(#blur30)" fill="#e9d8b0" opacity=".10">
+ <ellipse cx="700" cy="420" rx="320" ry="60"/><ellipse cx="1150" cy="560" rx="280" ry="50"/><ellipse cx="900" cy="700" rx="400" ry="40"/>
+</g>
+
+<g fill="#f1dfae" opacity=".55" font-family="serif">
+ <text x="1230" y="200" font-size="46">♪</text><text x="1290" y="160" font-size="34">♫</text><text x="640" y="250" font-size="38">♩</text><text x="1330" y="230" font-size="28">♪</text></g>
+
+<!-- CENTER BADGE -->
+<g>
+ <circle cx="960" cy="470" r="260" fill="#f3dfae" opacity=".08" filter="url(#blur30)"/>
+ <circle cx="960" cy="470" r="214" fill="#0c0a10" opacity=".9"/>
+ <circle cx="960" cy="470" r="214" fill="none" stroke="#f1dfae" stroke-width="4"/>
+ <circle cx="960" cy="470" r="202" fill="none" stroke="#f1dfae" stroke-width="1.2" opacity=".7"/>
+ <circle cx="960" cy="470" r="148" fill="url(#disc)" stroke="#f1dfae" stroke-width="1.5"/>
+ <text font-family="Josefin Sans" font-weight="600" font-size="21" letter-spacing="5" fill="#e9d3a0">
+  <textPath href="#ring" textLength="1080" lengthAdjust="spacing">JAZZ CLUB ✦ LATE NIGHT SESSIONS ✦ SMOKE &amp; VELVET ✦ </textPath></text>
+ <g stroke="#f1dfae" stroke-width="1.5" opacity=".6">
+  <line x1="960" y1="350" x2="960" y2="375"/><line x1="930" y1="356" x2="938" y2="378"/><line x1="990" y1="356" x2="982" y2="378"/>
+  <line x1="903" y1="370" x2="917" y2="388"/><line x1="1017" y1="370" x2="1003" y2="388"/></g>
+ <text x="960" y="502" text-anchor="middle" font-family="Limelight" font-size="92" fill="#f6e6bf" letter-spacing="4">NISKE</text>
+ <rect x="880" y="525" width="160" height="2" fill="#d9b878"/>
+ <text x="960" y="562" text-anchor="middle" font-family="Josefin Sans" font-size="20" letter-spacing="9" fill="#d9b878">♪ JAZZ ♪</text>
+</g>
+
+<rect width="1920" height="1080" fill="url(#vig)"/>
+<rect width="1920" height="1080" filter="url(#grain)"/>
+</svg>
+<script>
+const NS="http://www.w3.org/2000/svg";let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const mk=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e)};
+const st=document.getElementById('stars');for(let i=0;i<120;i++)mk(st,'circle',{cx:r()*1920,cy:r()*420,r:r()*1.6+.3,opacity:r()*.7+.2});
+const sk=document.getElementById('sky1'),sw=document.getElementById('skywin');let x=0;
+while(x<1180){const w=30+r()*55,h=60+r()*230;mk(sk,'rect',{x,y:642-h,width:w,height:h});
+ if(r()>.6)mk(sk,'rect',{x:x+w/2-1.5,y:642-h-30,width:3,height:30});
+ for(let yy=642-h+12;yy<630;yy+=14)for(let xx=x+6;xx<x+w-6;xx+=10)if(r()>.78)mk(sw,'rect',{x:xx,y:yy,width:3,height:4});
+ x+=w+2}
+const rl=document.getElementById('rail');for(let i=0;i<620;i+=26)mk(rl,'rect',{x:i,y:740,width:8,height:50});
+mk(rl,'rect',{x:0,y:734,width:630,height:10});mk(rl,'rect',{x:0,y:785,width:630,height:300});
+</script></body></html>
