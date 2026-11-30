@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif}
+#stage{position:relative;width:1080px;height:1920px}
+canvas{position:absolute;inset:0}
+.ov{position:absolute;inset:0;pointer-events:none}
+#vig{background:radial-gradient(ellipse 85% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#grain{opacity:.06;mix-blend-mode:overlay}
+#fade{background:#000;opacity:0}
+#cap{position:absolute;left:40px;right:40px;top:1150px;text-align:center;white-space:nowrap}
+#cap .ln{display:inline-block;transform-origin:50% 60%}
+#cap .w{display:inline-block;margin:0 19px;font-weight:900;font-size:96px;line-height:1;color:#fff;letter-spacing:-.5px;
+  -webkit-text-stroke:15px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.85),0 14px 28px rgba(0,0,0,.5);transform-origin:50% 70%}
+#cap .w.on{color:#ffd23f}
+#cap .w.next{color:#fff}
+#year{position:absolute;left:56px;top:150px;padding:14px 30px 12px;border-radius:18px;background:rgba(18,12,10,.62);border:3px solid rgba(255,210,120,.75);color:#ffe7b0;font-weight:900;font-size:58px;letter-spacing:2px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#counter{position:absolute;left:0;right:0;top:300px;text-align:center}
+#counter .lab{font-weight:900;font-size:44px;color:#ffe7b0;letter-spacing:4px;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+#counter .val{font-weight:900;font-size:120px;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.8)}
+#stamp{position:absolute;left:0;right:0;top:330px;text-align:center}
+#stamp .box{display:inline-block;padding:18px 44px 10px;border:12px solid #d81f2a;border-radius:24px;color:#d81f2a;background:rgba(255,245,230,.88);font-weight:900;font-size:120px;letter-spacing:6px;line-height:1;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#stamp .sub{display:block;font-size:52px;letter-spacing:10px;color:#8a1a20;margin-top:6px}
+#end{position:absolute;left:0;right:0;top:640px;text-align:center;color:#fff}
+#end .a{font-weight:900;font-size:150px;letter-spacing:4px;color:#ffd23f;-webkit-text-stroke:14px #000;paint-order:stroke fill}
+#end .b{font-weight:800;font-size:54px;letter-spacing:8px;color:#ffe7b0;margin-top:10px}
+</style></head>
+<body><div id="stage">
+<div class="ov" id="vig"></div><canvas class="ov" id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<div id="year"></div><div id="counter"><div class="lab"></div><div class="val"></div></div>
+<div id="stamp"><div class="box"><span class="t"></span><span class="sub"></span></div></div>
+<div id="end"><div class="a">1299 – 1922</div><div class="b">THE OTTOMAN EMPIRE</div></div>
+<div id="cap"></div>
+<div class="ov" id="fade"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>

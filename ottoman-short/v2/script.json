@@ -1,0 +1,41 @@
+{
+  "voice": "bm_george", "lang": "en-gb", "speed": 1.04,
+  "say": {"1683": "sixteen eighty-three", "250": "two hundred and fifty", "1875": "eighteen seventy-five", "1914": "nineteen fourteen", "1922": "nineteen twenty-two", "600": "six hundred", "III": "the Third", "Selim": "Seleem"},
+  "scenes": [
+    {"id": "vienna", "year": "1683", "phrases": [
+      "In 1683, a massive Ottoman army stood at the gates of Vienna.",
+      "It was the most feared empire on Earth.",
+      "Less than 250 years later, it was gone.",
+      "So how does a superpower fall?"
+    ], "cues": [{"name": "hit", "word": "massive"}, {"name": "gone", "word": "gone"}, {"name": "riser", "word": "superpower", "offset": -1.2}]},
+    {"id": "cage", "year": "1600s", "phrases": [
+      "It started inside the palace.",
+      "To stop princes from fighting over the throne, they were locked away in a place called the Cage.",
+      "Some stayed there for decades.",
+      "So when they finally became sultan, they knew almost nothing about the world they ruled."
+    ], "cues": [{"name": "door", "word": "locked"}, {"name": "decades", "word": "decades", "offset": -0.6}, {"name": "crown", "word": "sultan"}]},
+    {"id": "janissary", "year": "1807", "phrases": [
+      "Meanwhile, the empire's elite soldiers, the Janissaries, grew rich, powerful, and refused to change.",
+      "When they wanted to rebel, they flipped over their giant soup pots.",
+      "And when Sultan Selim III tried to build a modern army, they overthrew him."
+    ], "cues": [{"name": "flip", "word": "flipped"}, {"name": "selim", "word": "Selim", "offset": -0.4}, {"name": "overthrow", "word": "overthrew"}]},
+    {"id": "money", "year": "1875", "phrases": [
+      "Then Europe raced ahead, with steam engines and factories.",
+      "To keep up, the sultans borrowed money. Then they borrowed more.",
+      "By 1875, the empire was bankrupt, and European bankers were collecting its taxes."
+    ], "cues": [{"name": "train", "word": "steam", "offset": -0.8}, {"name": "borrow1", "word": "borrowed"}, {"name": "borrow2", "word": "more"}, {"name": "bankrupt", "word": "bankrupt"}, {"name": "taxes", "word": "taxes", "offset": -0.3}]},
+    {"id": "nations", "year": "1830–1913", "phrases": [
+      "One by one, Greeks, Serbs, Bulgarians and Arabs broke away.",
+      "Europe mocked it as the sick man of Europe."
+    ], "cues": [{"name": "greeks", "word": "Greeks"}, {"name": "serbs", "word": "Serbs"}, {"name": "bulgarians", "word": "Bulgarians"}, {"name": "arabs", "word": "Arabs"}, {"name": "sick", "word": "mocked", "offset": -0.3}]},
+    {"id": "war", "year": "1914", "phrases": [
+      "In 1914, it made one last gamble.",
+      "It joined the First World War, and lost."
+    ], "cues": [{"name": "war", "word": "joined"}, {"name": "lost", "word": "lost"}]},
+    {"id": "end", "year": "1922", "phrases": [
+      "In 1922, the last sultan slipped out of Istanbul on a British warship.",
+      "After 600 years, the Ottoman Empire was gone.",
+      "Empires rarely fall in one battle. They fall from problems nobody fixes in time."
+    ], "cues": [{"name": "horn", "word": "slipped"}, {"name": "lightsout", "word": "gone", "offset": -0.2}, {"name": "outro", "word": "Empires"}]}
+  ]
+}
