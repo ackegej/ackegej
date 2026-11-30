@@ -1,0 +1,462 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lilita;src:url(fonts/lilita-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+svg{display:block;width:1080px;height:1920px}
+text{font-family:Lilita,sans-serif}
+</style></head>
+<body>
+<svg id="v" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"></svg>
+<script>
+// ---------- helpers ----------
+const W = 1080, H = 1920, INK = '#2a1f1a';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => { k = clamp(k); return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const back = k => { k = clamp(k); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const prog = (t, a, d) => clamp((t - a) / d);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let TL = null;
+
+// deterministic noise
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------- character ----------
+// x,y = feet; s = scale. opts: coat, hat, beard, mood, blink, armL, armR (deg), tilt, sash
+function person(o) {
+  const s = o.s || 1, coat = o.coat || '#2f5d8a', skin = '#f8efe2';
+  const t = o.t || 0, seed = o.seed || 0;
+  const bob = Math.sin(t * 2.2 + seed) * 4;
+  const blinkPhase = ((t + seed * 1.7) % 3.7);
+  const blink = blinkPhase < 0.12;
+  const mood = o.mood || 'neutral';
+  let g = `<g transform="translate(${o.x},${o.y}) scale(${o.flip ? -s : s},${s}) rotate(${o.tilt || 0})">`;
+  // shadow
+  g += `<ellipse cx="0" cy="4" rx="85" ry="16" fill="rgba(0,0,0,.18)"/>`;
+  // legs
+  g += `<path d="M-28,-150 L-34,-4 M28,-150 L34,-4" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+  g += `<path d="M-34,-4 l-26,0 M34,-4 l26,0" stroke="${o.boots || '#7a2b1e'}" stroke-width="14" stroke-linecap="round"/>`;
+  g += `<g transform="translate(0,${bob})">`;
+  // arms
+  const arm = (side, ang, item) => {
+    const sx = side * 58, sy = -265;
+    const a = (ang ?? (side < 0 ? 200 : -20)) * Math.PI / 180;
+    const ex = sx + Math.cos(a) * 120 * (side < 0 ? 1 : 1), ey = sy - Math.sin(a) * 120 * -1;
+    const hx = sx + Math.cos(a) * 125, hy = sy + Math.sin(a) * 125;
+    let r = `<path d="M${sx},${sy} Q${(sx + hx) / 2 + side * 12},${(sy + hy) / 2 + 8} ${hx},${hy}" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    r += `<circle cx="${hx}" cy="${hy}" r="13" fill="${skin}" stroke="${INK}" stroke-width="5"/>`;
+    if (item) r += `<g transform="translate(${hx},${hy}) scale(${o.flip ? -1 : 1},1)">${item}</g>`;
+    return r;
+  };
+  g += arm(-1, o.armL ?? 110, o.itemL);
+  // body
+  g += `<path d="M-72,-150 C-80,-250 -62,-305 0,-312 C62,-305 80,-250 72,-150 Z" fill="${coat}" stroke="${INK}" stroke-width="7"/>`;
+  if (o.sash) g += `<path d="M-74,-200 L74,-200 L72,-178 L-73,-178 Z" fill="${o.sash}" stroke="${INK}" stroke-width="4"/>`;
+  if (o.buttons) for (let i = 0; i < 4; i++) g += `<circle cx="0" cy="${-285 + i * 30}" r="6" fill="#f2c14e" stroke="${INK}" stroke-width="2"/>`;
+  if (o.collar) g += `<path d="M-30,-305 L0,-260 L30,-305" fill="${o.collar}" stroke="${INK}" stroke-width="4"/>`;
+  g += arm(1, o.armR ?? 70, o.itemR);
+  // head
+  const hy = -395;
+  g += `<g transform="translate(0,${hy}) rotate(${o.headTilt || 0})">`;
+  if (o.hat === 'janissary') { // tall felt cap with flap falling behind
+    g += `<path d="M-20,-70 C-30,-140 10,-200 70,-190 C120,-180 140,-120 150,-30 L118,-25 C110,-100 90,-150 50,-150 C30,-150 30,-110 30,-70 Z" fill="#f4efe6" stroke="${INK}" stroke-width="6"/>`;
+  }
+  g += `<circle cx="0" cy="0" r="86" fill="${skin}" stroke="${INK}" stroke-width="7"/>`;
+  // eyes
+  const ey = -4;
+  if (blink) g += `<path d="M-42,${ey} h22 M20,${ey} h22" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  else if (mood === 'shock') g += `<circle cx="-30" cy="${ey}" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="30" cy="${ey}" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="-30" cy="${ey}" r="5" fill="${INK}"/><circle cx="30" cy="${ey}" r="5" fill="${INK}"/>`;
+  else g += `<ellipse cx="-30" cy="${ey}" rx="8" ry="10" fill="${INK}"/><ellipse cx="30" cy="${ey}" rx="8" ry="10" fill="${INK}"/>`;
+  // brows
+  const br = { neutral: [-1, 0], angry: [12, -0], sad: [-12, 0], shock: [-6, -8], smug: [4, 0] }[mood] || [0, 0];
+  g += `<path d="M-48,${-30 + br[1] - br[0] * .3} L-14,${-30 + br[1] + br[0] * .6}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  g += `<path d="M48,${-30 + br[1] - br[0] * .3} L14,${-30 + br[1] + br[0] * .6}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  // glasses / monocle
+  if (o.monocle) g += `<circle cx="30" cy="${ey}" r="20" fill="none" stroke="#c9a227" stroke-width="4"/><path d="M50,${ey} q10,40 -5,80" stroke="#c9a227" stroke-width="2" fill="none"/>`;
+  // beard / mustache
+  if (o.beard) g += `<path d="M-62,22 C-60,90 -20,112 0,112 C20,112 60,90 62,22 C40,48 -40,48 -62,22 Z" fill="${o.beard}" stroke="${INK}" stroke-width="5"/>`;
+  // mouth
+  const mo = o.mouth || { neutral: 'flat', angry: 'frown', sad: 'frown', shock: 'o', smug: 'smile' }[mood];
+  const my = o.beard ? 46 : 40;
+  if (o.mustache || o.beard) g += `<path d="M-38,${my - 12} C-20,${my - 26} -4,${my - 20} 0,${my - 14} C4,${my - 20} 20,${my - 26} 38,${my - 12} C20,${my - 8} 6,${my - 8} 0,${my - 10} C-6,${my - 8} -20,${my - 8} -38,${my - 12} Z" fill="${o.mustache || o.beard}" stroke="${INK}" stroke-width="4"/>`;
+  if (mo === 'flat') g += `<path d="M-14,${my} h28" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  if (mo === 'frown') g += `<path d="M-18,${my + 6} q18,-14 36,0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  if (mo === 'smile') g += `<path d="M-20,${my - 4} q20,16 40,0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  if (mo === 'o') g += `<ellipse cx="0" cy="${my + 2}" rx="12" ry="15" fill="#6b2a22" stroke="${INK}" stroke-width="5"/>`;
+  // hats
+  if (o.hat === 'janissary') {
+    g += `<path d="M-62,-58 C-70,-100 -40,-112 0,-112 C40,-112 70,-100 62,-58 Z" fill="#f4efe6" stroke="${INK}" stroke-width="6"/>`;
+    g += `<path d="M-64,-60 h128 v-18 h-128 Z" fill="#c8a24a" stroke="${INK}" stroke-width="5"/>`;
+    g += `<rect x="-12" y="-150" width="24" height="72" rx="6" fill="#c8a24a" stroke="${INK}" stroke-width="5"/>`;
+  } else if (o.hat === 'turban') {
+    g += `<ellipse cx="0" cy="-92" rx="96" ry="66" fill="#fbf8f2" stroke="${INK}" stroke-width="6"/>`;
+    g += `<path d="M-88,-80 C-40,-120 40,-60 90,-104 M-92,-100 C-40,-140 40,-80 86,-130" stroke="#d9d2c5" stroke-width="5" fill="none"/>`;
+    g += `<path d="M-30,-150 C-30,-180 30,-180 30,-150 Z" fill="${o.turbanTop || '#b3262e'}" stroke="${INK}" stroke-width="5"/>`;
+    g += `<circle cx="0" cy="-104" r="13" fill="#2fa36b" stroke="#c9a227" stroke-width="5"/>`;
+    g += `<path d="M0,-115 C-10,-170 20,-200 40,-215 C25,-180 20,-150 6,-115 Z" fill="#fff" stroke="${INK}" stroke-width="4"/>`;
+  } else if (o.hat === 'fez') {
+    g += `<path d="M-50,-62 L-40,-140 L40,-140 L50,-62 Z" fill="#b3262e" stroke="${INK}" stroke-width="6"/>`;
+    g += `<path d="M0,-140 C20,-140 40,-120 46,-90" stroke="#1d1d1d" stroke-width="7" fill="none"/>`;
+  } else if (o.hat === 'tophat') {
+    g += `<rect x="-55" y="-190" width="110" height="120" rx="6" fill="#262626" stroke="${INK}" stroke-width="6"/>`;
+    g += `<rect x="-55" y="-100" width="110" height="18" fill="#7a1f1f"/>`;
+    g += `<rect x="-90" y="-80" width="180" height="20" rx="10" fill="#262626" stroke="${INK}" stroke-width="6"/>`;
+  } else if (o.hat === 'helmet') {
+    g += `<path d="M-90,-40 C-90,-130 90,-130 90,-40 Z" fill="${o.helmet || '#6b7a4a'}" stroke="${INK}" stroke-width="6"/>`;
+    g += `<rect x="-100" y="-46" width="200" height="14" rx="7" fill="${o.helmet || '#6b7a4a'}" stroke="${INK}" stroke-width="5"/>`;
+  } else if (o.hat === 'kalpak') {
+    g += `<path d="M-70,-50 L-62,-130 C-30,-145 30,-145 62,-130 L70,-50 Z" fill="#5a4a3a" stroke="${INK}" stroke-width="6"/>`;
+    for (let i = -50; i <= 50; i += 20) g += `<path d="M${i},-56 l4,-70" stroke="#3e3226" stroke-width="4"/>`;
+  }
+  g += `</g></g></g>`;
+  return g;
+}
+
+// ---------- reusable bits ----------
+function stamp(txt, x, y, k, color = '#c0262d', rot = -12, size = 120) {
+  if (k <= 0) return '';
+  const sc = lerp(2.4, 1, back(k * 1.4)), op = clamp(k * 4);
+  const w = txt.length * size * 0.55 + 70;
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sc})" opacity="${op}">
+    <rect x="${-w / 2}" y="${-size * .75}" width="${w}" height="${size * 1.3}" rx="18" fill="rgba(255,255,255,.12)" stroke="${color}" stroke-width="12"/>
+    <text x="0" y="${size * .32}" text-anchor="middle" font-size="${size}" fill="${color}" letter-spacing="4">${esc(txt)}</text></g>`;
+}
+function badge(txt, k) { // year badge top-left
+  if (k <= 0) return '';
+  const x = lerp(-320, 60, easeOut(k * 2));
+  return `<g transform="translate(${x},190)"><rect x="0" y="0" width="${txt.length * 44 + 60}" height="104" rx="22" fill="#b3262e" stroke="${INK}" stroke-width="6"/>
+  <text x="30" y="78" font-size="76" fill="#fff6e0">${esc(txt)}</text></g>`;
+}
+function crescentFlag(x, y, s, wave, color = '#c0262d', star = true) {
+  const w = Math.sin(wave) * 10;
+  return `<g transform="translate(${x},${y}) scale(${s})">
+  <rect x="-6" y="0" width="12" height="420" fill="#6b4a2b" stroke="${INK}" stroke-width="5"/>
+  <path d="M6,10 C80,${-10 + w} 160,${30 - w} 240,${10 + w} L240,${170 + w} C160,${190 - w} 80,${150 + w} 6,170 Z" fill="${color}" stroke="${INK}" stroke-width="6"/>
+  <g transform="translate(${110},${90 + w * .3})"><circle r="44" fill="#fff"/><circle cx="14" r="36" fill="${color}"/>
+  ${star ? '' : '<!--'}<path transform="translate(50,0) rotate(-18)" d="M0,-24 L7,-8 L24,-7 L11,4 L15,21 L0,12 L-15,21 L-11,4 L-24,-7 L-7,-8 Z" fill="#fff"/>${star ? '' : '-->'}</g></g>`;
+}
+function tent(x, y, s, c1 = '#c0262d', c2 = '#f4e6c8') {
+  let r = `<g transform="translate(${x},${y}) scale(${s})"><path d="M-160,0 L0,-210 L160,0 Z" fill="${c2}" stroke="${INK}" stroke-width="7"/>`;
+  for (let i = -3; i <= 3; i += 2) r += `<path d="M0,-210 L${i * 45},0 L${(i + 1) * 45},0 Z" fill="${c1}"/>`;
+  r += `<path d="M-160,0 L0,-210 L160,0 Z" fill="none" stroke="${INK}" stroke-width="7"/><path d="M-30,0 L0,-90 L30,0 Z" fill="#3a2418"/><path d="M0,-210 v-40" stroke="${INK}" stroke-width="6"/><circle cx="0" cy="-256" r="10" fill="#e3b341" stroke="${INK}" stroke-width="4"/></g>`;
+  return r;
+}
+function stoneFloor(y0, c = '#8d7f8f') {
+  let r = `<rect x="0" y="${y0}" width="${W}" height="${H - y0}" fill="${c}"/>`;
+  for (let i = 0; i < 12; i++) { const yy = y0 + Math.pow(i / 11, 1.6) * (H - y0); r += `<path d="M0,${yy} H${W}" stroke="rgba(40,30,30,.35)" stroke-width="${3 + i * .5}"/>`; }
+  for (let i = -8; i <= 8; i++) r += `<path d="M${W / 2 + i * 40},${y0} L${W / 2 + i * 260},${H}" stroke="rgba(40,30,30,.25)" stroke-width="4"/>`;
+  return r;
+}
+function cityDomes(y, color, s = 1, minarets = true) {
+  let r = `<g fill="${color}" transform="translate(0,${y}) scale(${s},${s})">`;
+  r += `<rect x="-20" y="0" width="${W / s + 40}" height="600"/>`;
+  // central great dome
+  r += `<path d="M330,0 C330,-170 750,-170 750,0 Z"/><rect x="520" y="-200" width="40" height="60"/><path d="M220,0 C220,-90 420,-90 420,0 Z M660,0 C660,-90 860,-90 860,0 Z"/>`;
+  if (minarets) for (const mx of [170, 300, 780, 910]) r += `<rect x="${mx - 14}" y="-330" width="28" height="330"/><path d="M${mx - 18},-330 L${mx},-400 L${mx + 18},-330 Z"/><rect x="${mx - 22}" y="-250" width="44" height="12"/>`;
+  r += `<path d="M-20,0 C40,-60 120,-60 160,0 Z M900,0 C940,-50 1040,-60 1100,0 Z"/></g>`;
+  return r;
+}
+
+// ---------- scenes ----------
+// each scene: (t, sc) -> svg string. t = global time, sc has start/end/phrases.
+const P = (sc, i) => sc.phrases[Math.min(i, sc.phrases.length - 1)].start;
+
+const SCENES = {
+  vienna(t, sc) {
+    const lt = t - sc.start, D = sc.end - sc.start;
+    const z = lerp(1.0, 1.12, ease(lt / D));
+    let r = `<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a76b"/><stop offset=".55" stop-color="#f7d29a"/><stop offset="1" stop-color="#f4e3bd"/></linearGradient></defs>`;
+    r += `<rect width="${W}" height="${H}" fill="url(#sky1)"/>`;
+    r += `<circle cx="790" cy="560" r="120" fill="#fff3d0" opacity=".85"/>`;
+    r += `<g transform="translate(540,960) scale(${z}) translate(-540,-960)">`;
+    // Vienna walls far away
+    r += `<g fill="#9b8a7d" stroke="#6d5d52" stroke-width="5">`;
+    r += `<rect x="-20" y="700" width="1120" height="160"/>`;
+    for (let i = 0; i < 12; i++) r += `<rect x="${i * 100 - 10}" y="682" width="50" height="24"/>`;
+    r += `<rect x="120" y="600" width="110" height="260"/><rect x="820" y="610" width="110" height="250"/>`;
+    r += `<path d="M110,600 L175,530 L240,600 Z M810,610 L875,540 L940,610 Z"/>`;
+    // cathedral spire
+    r += `<rect x="470" y="470" width="120" height="240"/><path d="M470,470 L530,190 L590,470 Z"/></g>`;
+    r += `<text x="530" y="660" font-size="40" text-anchor="middle" fill="#6d5d52">VIENNA</text>`;
+    // ground
+    r += `<path d="M0,860 C300,820 700,840 1080,850 L1080,1920 L0,1920 Z" fill="#b8a36a"/>`;
+    r += `<path d="M0,1000 C300,960 700,990 1080,980 L1080,1920 L0,1920 Z" fill="#a38d55"/>`;
+    // tents
+    r += tent(130, 1020, .8) + tent(940, 1010, .9) + tent(700, 960, .55) + tent(330, 950, .5);
+    r += crescentFlag(30, 640, .9, lt * 3, '#a8232a', false) + crescentFlag(860, 600, 1, lt * 3 + 1, '#2a6b4f', false);
+    // army row (small soldiers)
+    for (let i = 0; i < 9; i++) r += person({ x: 90 + i * 115, y: 1130, s: .32, coat: i % 2 ? '#b3262e' : '#2f5d8a', hat: 'janissary', t: lt, seed: i, armR: -60 });
+    // vizier front
+    const vk = easeOut(prog(lt, .2, 1));
+    r += person({ x: lerp(-200, 330, vk), y: 1740, s: 1.25, coat: '#2a6b4f', hat: 'turban', beard: '#3b2a20', mood: 'smug', t: lt, buttons: true, sash: '#e3b341', armR: -40, armL: 120 });
+    r += `</g>`;
+    // title
+    const tk = prog(lt, 0, .6), tout = 1 - prog(lt, P(sc, 2) - .6, .5);
+    r += `<g opacity="${tk * tout}" transform="translate(540,${lerp(420, 480, easeOut(tk))})">
+      <rect x="-460" y="-110" width="920" height="200" rx="26" fill="rgba(42,31,26,.82)"/>
+      <text y="-20" text-anchor="middle" font-size="64" fill="#f7d29a">THE FALL OF THE</text>
+      <text y="62" text-anchor="middle" font-size="84" fill="#fff">OTTOMAN EMPIRE</text></g>`;
+    r += badge('1683', prog(lt, .3, 1) * tout);
+    // "WHY?" punch
+    const wk = prog(t, P(sc, 2), .5);
+    if (wk > 0) r += `<rect width="${W}" height="${H}" fill="rgba(20,10,5,${.45 * wk})"/>` + stamp('WHY?', 540, 560, wk, '#ffd34d', -6, 220);
+    return r;
+  },
+
+  janissary(t, sc) {
+    const lt = t - sc.start;
+    const flipT = P(sc, 2) + 1.2, selimT = P(sc, 3);
+    let r = `<rect width="${W}" height="${H}" fill="#e9dcc3"/>`;
+    // arches wall
+    r += `<rect x="0" y="300" width="${W}" height="750" fill="#d8c6a4"/>`;
+    for (let i = 0; i < 4; i++) {
+      const ax = 40 + i * 260;
+      r += `<path d="M${ax},1050 V560 C${ax},440 ${ax + 200},440 ${ax + 200},560 V1050 Z" fill="#8a3b2c" stroke="${INK}" stroke-width="6"/>`;
+      r += `<path d="M${ax + 20},1050 V570 C${ax + 20},480 ${ax + 180},480 ${ax + 180},570 V1050" fill="none" stroke="#f1e5cc" stroke-width="10" stroke-dasharray="26 18"/>`;
+    }
+    r += `<rect x="0" y="290" width="${W}" height="40" fill="#b88a4a" stroke="${INK}" stroke-width="6"/>`;
+    r += stoneFloor(1050, '#9b8c7e');
+    // title for this section
+    r += sectionTitle('REASON 1', 'THE ARMY', t, P(sc, 0), P(sc, 1));
+    // cauldron
+    const fk = prog(t, flipT, .6);
+    const cx = 560, cy = 1560;
+    const rot = lerp(0, 105, back(fk));
+    // fire
+    if (fk < .5) for (let i = 0; i < 5; i++) { const f = Math.sin(t * 12 + i) * 12; r += `<path d="M${cx - 90 + i * 45},${cy + 90} q${-20 + f},-80 ${20},-${110 + f} q25,60 15,110 Z" fill="${i % 2 ? '#f39c28' : '#e0462a'}" opacity=".9"/>`; }
+    // soup spill
+    if (fk > 0) r += `<ellipse cx="${cx + 210}" cy="${cy + 105}" rx="${240 * easeOut(fk)}" ry="${50 * easeOut(fk)}" fill="#c98a3a" stroke="${INK}" stroke-width="5" opacity=".95"/>`;
+    r += `<g transform="translate(${cx + fk * 60},${cy + 40 - fk * 20}) rotate(${rot})">
+      <path d="M-160,-90 C-170,80 170,80 160,-90 Z" fill="#b8692e" stroke="${INK}" stroke-width="8"/>
+      <rect x="-180" y="-110" width="360" height="34" rx="14" fill="#d1843f" stroke="${INK}" stroke-width="8"/>
+      <path d="M-120,-40 C-60,-20 60,-20 120,-40" stroke="#8e4d21" stroke-width="8" fill="none"/>
+      ${fk < .05 ? `<ellipse cx="0" cy="-95" rx="160" ry="16" fill="#e0a24a"/>` : ''}</g>`;
+    // steam
+    if (fk < .3) for (let i = 0; i < 3; i++) { const sy = ((t * 60 + i * 70) % 210); r += `<path d="M${cx - 60 + i * 60},${cy - 90 - sy} q20,-30 0,-60" stroke="rgba(255,255,255,${.7 - sy / 300})" stroke-width="12" fill="none" stroke-linecap="round"/>`; }
+    // janissaries
+    const angry = t > flipT - .3;
+    const kicker = { x: 230, y: 1760, s: 1.15, coat: '#b3262e', hat: 'janissary', mustache: '#3b2a20', mood: angry ? 'angry' : 'smug', t: lt, seed: 1, sash: '#2f5d8a', armR: angry ? -50 : 60, armL: angry ? 200 : 115 };
+    r += person({ x: 880, y: 1720, s: 1.05, coat: '#2f5d8a', hat: 'janissary', beard: '#4a3324', mood: angry ? 'angry' : 'neutral', t: lt, seed: 2, sash: '#b3262e', flip: true, armR: angry ? -60 : 70 });
+    r += person(kicker);
+    // selim enters
+    const sk = easeOut(prog(t, selimT, .9));
+    const kick = prog(t, selimT + 2.6, .8);
+    if (sk > 0) {
+      const sx = lerp(1300, 760, sk) + lerp(0, 700, ease(kick));
+      r += `<g opacity="${1 - kick * .2}">` + person({ x: sx, y: 1860, s: 1.05, coat: '#6b2d8a', hat: 'turban', beard: '#2d2019', mood: kick > 0 ? 'shock' : 'neutral', t: lt, seed: 3, buttons: true, flip: true, tilt: lerp(0, 25, kick),
+        itemR: `<g transform="rotate(-10)"><rect x="-10" y="-120" width="150" height="170" rx="8" fill="#f6ecd2" stroke="${INK}" stroke-width="5"/><text x="65" y="-62" font-size="26" text-anchor="middle" fill="${INK}">NEW</text><text x="65" y="-30" font-size="26" text-anchor="middle" fill="${INK}">ARMY</text><path d="M20,0 h90 M20,20 h70" stroke="${INK}" stroke-width="5"/></g>`, armR: -30 }) + `</g>`;
+    }
+    r += badge(t < selimT ? '1600s–1800s' : '1807', prog(lt, .2, 1));
+    r += stamp('OVERTHROWN', 540, 700, prog(t, selimT + 3.2, .6), '#c0262d', -10, 110);
+    if (fk > 0 && t < selimT) r += stamp('REVOLT!', 540, 760, prog(t, flipT + .2, .5), '#c0262d', 8, 130);
+    return r;
+  },
+
+  debt(t, sc) {
+    const lt = t - sc.start;
+    const p1 = P(sc, 1), p2 = P(sc, 2);
+    let r = `<rect width="${W}" height="${H}" fill="#2f4a5a"/>`;
+    // tiles wall
+    r += `<rect x="0" y="260" width="${W}" height="900" fill="#3f6b7a"/>`;
+    for (let x = 0; x < W; x += 90) for (let y = 260; y < 1160; y += 90) r += `<rect x="${x + 6}" y="${y + 6}" width="78" height="78" fill="#4f8090" stroke="#2c5260" stroke-width="3"/><circle cx="${x + 45}" cy="${y + 45}" r="14" fill="#e8d9a8" opacity=".5"/>`;
+    // window showing ships / factories
+    r += `<rect x="90" y="380" width="380" height="420" fill="#a8c8d8" stroke="#6b4a2b" stroke-width="18"/>`;
+    const sh = (lt * 40) % 520;
+    r += `<rect x="99" y="640" width="362" height="151" fill="#4b7fa0"/>`;
+    r += `<g transform="translate(${80 + sh},640)"><path d="M0,0 h110 l-18,30 h-74 Z" fill="#5a3b26"/><path d="M50,-80 v80 M50,-75 l40,60 h-40 Z" stroke="${INK}" stroke-width="4" fill="#fff"/></g>`;
+    r += `<path d="M99,560 h362" stroke="#6b4a2b" stroke-width="10"/><path d="M280,389 v411" stroke="#6b4a2b" stroke-width="10"/>`;
+    // factory silhouette with smoke in window (Europe)
+    r += `<g fill="#4c4f57"><rect x="300" y="470" width="150" height="90"/><rect x="320" y="420" width="22" height="60"/><rect x="380" y="400" width="22" height="80"/></g>`;
+    for (let i = 0; i < 3; i++) { const k = ((lt * .5 + i / 3) % 1); r += `<circle cx="${391 + k * 50}" cy="${395 - k * 40}" r="${8 + k * 14}" fill="rgba(90,90,100,${.8 - k * .7})"/>`; }
+    r += `<text x="370" y="455" font-size="26" fill="#fff" text-anchor="middle">EUROPE</text>`;
+    // debt meter (like a gauge)
+    const debt = Math.round(lerp(0, 200, ease(prog(t, p1, p2 - p1 + 1.5))));
+    r += `<g transform="translate(790,560)"><rect x="-200" y="-200" width="400" height="430" rx="20" fill="#5a3b26" stroke="${INK}" stroke-width="7"/>
+      <text y="-150" text-anchor="middle" font-size="44" fill="#f2d9a0">DEBT</text>
+      <circle r="130" cy="10" fill="#1f2a30" stroke="#c9a227" stroke-width="10"/>
+      <path d="M-92,102 A130,130 0 1 1 92,102" fill="none" stroke="#c0262d" stroke-width="16" stroke-dasharray="0 560 240"/>
+      <g transform="translate(0,10) rotate(${lerp(-130, 130, debt / 200)})"><path d="M-6,0 L0,-110 L6,0 Z" fill="#e8553e"/></g><circle r="14" cy="10" fill="#c9a227"/>
+      <rect x="-150" y="160" width="300" height="56" rx="8" fill="#f6ecd2" stroke="${INK}" stroke-width="5"/>
+      <text y="203" text-anchor="middle" font-size="44" fill="${INK}">£${debt} million</text></g>`;
+    r += stoneFloor(1160, '#6e5a4a');
+    // desk
+    r += `<rect x="220" y="1380" width="640" height="60" rx="10" fill="#7a4b2b" stroke="${INK}" stroke-width="7"/><rect x="260" y="1440" width="40" height="300" fill="#5c3820"/><rect x="780" y="1440" width="40" height="300" fill="#5c3820"/>`;
+    // IOU pile
+    const pile = Math.floor(lerp(0, 9, prog(t, p1, p2 - p1 + 1)));
+    for (let i = 0; i < pile; i++) r += `<g transform="translate(${520 + rnd(i) * 30},${1370 - i * 26}) rotate(${(rnd(i + 9) - .5) * 14})"><rect x="-80" y="-24" width="160" height="40" fill="#f6ecd2" stroke="${INK}" stroke-width="4"/><text y="8" text-anchor="middle" font-size="26" fill="#b3262e">IOU</text></g>`;
+    // sultan (worried) and banker
+    const sad = t > p2;
+    r += person({ x: 190, y: 1800, s: 1.15, coat: '#2a6b4f', hat: 'turban', beard: '#2d2019', mood: sad ? 'sad' : 'neutral', t: lt, seed: 4, buttons: true, sash: '#e3b341', armR: 20 });
+    const bk = easeOut(prog(lt, .4, 1));
+    const grab = prog(t, p2 + 2.2, .8);
+    r += person({ x: lerp(1300, 890, bk), y: 1800, s: 1.15, coat: '#262626', hat: 'tophat', mustache: '#6b5a40', monocle: true, mood: 'smug', t: lt, seed: 5, flip: true, collar: '#fff', armR: grab > 0 ? lerp(60, -20, grab) : 60,
+      itemR: `<g><path d="M-50,0 C-60,-70 60,-70 50,0 C50,40 -50,40 -50,0 Z" fill="#c9a227" stroke="${INK}" stroke-width="5"/><text y="22" text-anchor="middle" font-size="${grab > .5 ? 26 : 40}" fill="${INK}">${grab > .5 ? 'TAXES' : '£'}</text></g>` });
+    r += sectionTitle('REASON 2', 'MONEY', t, P(sc, 0), P(sc, 1));
+    r += badge(t < p2 ? '1700s–1800s' : '1875', prog(lt, .2, 1));
+    r += stamp('BANKRUPT', 540, 960, prog(t, p2 + .9, .6), '#c0262d', -12, 130);
+    return r;
+  },
+
+  map(t, sc) {
+    const lt = t - sc.start;
+    const p1 = P(sc, 1), p2 = P(sc, 2);
+    let r = `<rect width="${W}" height="${H}" fill="#3d5f78"/>`;
+    // parchment map board
+    const sick = prog(t, p2 - .2, .6);
+    r += `<g opacity="${1 - sick}">`;
+    r += `<rect x="40" y="300" width="1000" height="1040" rx="20" fill="#e9d6a8" stroke="#6b4a2b" stroke-width="14"/>`;
+    r += `<text x="540" y="380" font-size="54" text-anchor="middle" fill="#6b4a2b">THE EMPIRE BREAKS APART</text>`;
+    // stylized regions (not to scale): [name, path, centroid, year, leaveTime]
+    const leave = i => p1 + .2 + i * .9;
+    const regions = [
+      ['GREECE', 'M180,820 L300,780 L340,880 L290,990 L210,960 Z', [262, 890], '1830', leave(0)],
+      ['SERBIA', 'M250,560 L380,540 L400,650 L300,690 L240,640 Z', [318, 615], '1878', leave(1)],
+      ['ROMANIA', 'M420,470 L600,460 L620,560 L460,590 Z', [520, 525], '1878', leave(1.3)],
+      ['BULGARIA', 'M380,660 L560,620 L600,710 L420,760 Z', [490, 690], '1908', leave(2)],
+      ['ARAB LANDS', 'M560,980 L900,930 L960,1140 L880,1290 L620,1270 L520,1120 Z', [740, 1110], '1918', leave(3)],
+    ];
+    // core anatolia
+    r += `<path d="M330,770 L560,740 L700,720 L900,760 L960,880 L880,920 L560,960 L390,920 Z" fill="#c0262d" stroke="${INK}" stroke-width="6"/>`;
+    r += `<text x="680" y="855" font-size="40" text-anchor="middle" fill="#fff">ANATOLIA</text>`;
+    for (const [n, d, c, y, lv] of regions) {
+      const k = ease(prog(t, lv, .9));
+      const dx = (c[0] - 600) * .5 * k, dy = (c[1] - 830) * .5 * k;
+      r += `<g transform="translate(${dx},${dy})"><path d="${d}" fill="${k > .1 ? '#7fae6b' : '#d6443c'}" stroke="${INK}" stroke-width="6"/>
+        <text x="${c[0]}" y="${c[1] + 8}" font-size="30" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${n}</text>
+        <text x="${c[0]}" y="${c[1] + 46}" font-size="30" text-anchor="middle" fill="#ffe08a" stroke="${INK}" stroke-width="5" paint-order="stroke" opacity="${k}">${y}</text></g>`;
+    }
+    r += `</g>`;
+    // sick man in bed
+    if (sick > 0) {
+      r += `<g opacity="${sick}">`;
+      r += `<rect x="0" y="260" width="${W}" height="900" fill="#cdb79a"/><rect x="380" y="380" width="320" height="280" fill="#8fb6cc" stroke="#6b4a2b" stroke-width="14"/>`;
+      r += stoneFloor(1160, '#8b6f55');
+      // bed
+      r += `<rect x="130" y="1100" width="820" height="260" rx="20" fill="#7a4b2b" stroke="${INK}" stroke-width="8"/><rect x="110" y="960" width="60" height="460" rx="12" fill="#5c3820" stroke="${INK}" stroke-width="6"/>`;
+      r += `<g transform="translate(720,1010) rotate(-90)">` + person({ x: 0, y: 0, s: .9, coat: '#2a6b4f', hat: 'fez', beard: '#4a3a30', mood: 'sad', t: lt, seed: 6, armR: 70 }) + `</g>`;
+      r += `<path d="M180,1120 C400,1060 700,1060 930,1110 L930,1260 L180,1260 Z" fill="#f2efe8" stroke="${INK}" stroke-width="7"/>`;
+      // thermometer
+      r += `<g transform="translate(250,1020) rotate(-30)"><rect x="-10" y="-90" width="20" height="100" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/><rect x="-4" y="-${40 + 40 * Math.abs(Math.sin(t * 2))}" width="8" height="${45 + 40 * Math.abs(Math.sin(t * 2))}" fill="#c0262d"/></g>`;
+      // diplomats looking
+      r += person({ x: 860, y: 1800, s: 1.0, coat: '#262626', hat: 'tophat', mustache: '#6b5a40', mood: 'smug', t: lt, seed: 7, flip: true, armR: 40 });
+      r += person({ x: 600, y: 1840, s: .95, coat: '#3a4f8a', mustache: '#c7a46a', mood: 'smug', t: lt, seed: 8, flip: true, buttons: true, helmet: '#3a3a3a', hat: 'helmet', armR: -10 });
+      r += `</g>`;
+      r += stamp('"SICK MAN OF EUROPE"', 540, 820, prog(t, p2 + .6, .6), '#c0262d', -6, 66);
+    }
+    r += sectionTitle('REASON 3', 'NATIONALISM', t, P(sc, 0), P(sc, 1));
+    r += badge('1830–1913', prog(lt, .2, 1) * (1 - sick));
+    return r;
+  },
+
+  war(t, sc) {
+    const lt = t - sc.start, D = sc.end - sc.start;
+    let r = `<defs><linearGradient id="skyw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5248"/><stop offset="1" stop-color="#b58a5a"/></linearGradient></defs>`;
+    r += `<rect width="${W}" height="${H}" fill="url(#skyw)"/>`;
+    // explosions
+    for (let i = 0; i < 4; i++) { const k = ((lt * .7 + i * .27) % 1); const x = 150 + rnd(i * 3 + Math.floor(lt * .7 + i * .27)) * 780; r += `<circle cx="${x}" cy="${900 - k * 120}" r="${30 + k * 150}" fill="rgba(240,170,80,${.6 * (1 - k)})"/><circle cx="${x}" cy="${900 - k * 120}" r="${20 + k * 90}" fill="rgba(90,80,70,${.7 * (1 - k)})"/>`; }
+    // trench ground
+    r += `<path d="M0,1000 C250,960 500,1010 1080,970 L1080,${H} L0,${H} Z" fill="#6e5a3e"/>`;
+    r += `<path d="M0,1150 H1080 V1260 H0 Z" fill="#4c3d29"/>`;
+    for (let i = 0; i < 14; i++) r += `<rect x="${i * 80}" y="1120" width="70" height="40" rx="10" fill="#c9b48a" stroke="${INK}" stroke-width="4"/>`;
+    // barbed wire
+    r += `<path d="M0,1060 ${Array.from({ length: 28 }, (_, i) => `L${i * 40 + 20},${1060 + (i % 2 ? -18 : 18)}`).join(' ')}" stroke="#2a2a2a" stroke-width="4" fill="none"/>`;
+    // soldiers
+    for (let i = 0; i < 3; i++) r += person({ x: 200 + i * 340, y: 1620, s: 1.0, coat: '#7c7a52', hat: 'kalpak', mustache: '#3b2a20', mood: i === 1 ? 'shock' : 'angry', t: lt, seed: 10 + i, armR: -40 });
+    // newspaper spin-in
+    const nk = easeOut(prog(lt, .1, .9));
+    r += `<g transform="translate(540,660) rotate(${lerp(720, -4, nk)}) scale(${nk})">
+      <rect x="-400" y="-260" width="800" height="520" fill="#f3ecd9" stroke="${INK}" stroke-width="8"/>
+      <text y="-180" text-anchor="middle" font-size="54" fill="${INK}">THE DAILY WORLD</text>
+      <path d="M-370,-150 H370" stroke="${INK}" stroke-width="5"/>
+      <text y="-60" text-anchor="middle" font-size="92" fill="#b3262e">1914</text>
+      <text y="30" text-anchor="middle" font-size="58" fill="${INK}">OTTOMANS JOIN</text>
+      <text y="100" text-anchor="middle" font-size="58" fill="${INK}">THE GREAT WAR</text>
+      <path d="M-340,160 H340 M-340,190 H200 M-340,220 H280" stroke="#9a907c" stroke-width="10"/></g>`;
+    r += badge('1914–1918', prog(lt, .2, 1));
+    r += stamp('DEFEATED 1918', 540, 860, prog(lt, D * .62, .6), '#c0262d', -10, 100);
+    return r;
+  },
+
+  end(t, sc) {
+    const lt = t - sc.start;
+    const p1 = P(sc, 1), p2 = P(sc, 2);
+    const sunset = ease(prog(lt, 0, (p1 - sc.start)));
+    let r = `<defs><linearGradient id="skye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sunset > .5 ? '#3b2d5a' : '#6a7fb5'}"/><stop offset=".6" stop-color="#e88a5a"/><stop offset="1" stop-color="#f6c27a"/></linearGradient></defs>`;
+    r += `<rect width="${W}" height="${H}" fill="url(#skye)"/>`;
+    r += `<circle cx="540" cy="${lerp(820, 980, sunset)}" r="160" fill="#ffe0a0" opacity=".9"/>`;
+    r += cityDomes(1000, '#4a3550');
+    // water
+    r += `<rect x="0" y="1090" width="${W}" height="${H - 1090}" fill="#2f4f6f"/>`;
+    for (let i = 0; i < 10; i++) r += `<path d="M${(i * 137 + lt * 30) % 1180 - 100},${1150 + i * 60} h${80 + rnd(i) * 80}" stroke="rgba(255,220,170,.45)" stroke-width="6" stroke-linecap="round"/>`;
+    r += `<text x="540" y="940" font-size="44" text-anchor="middle" fill="#ffe8c0" opacity="${1 - prog(t, p1, .5)}">ISTANBUL</text>`;
+    // warship leaving with sultan waving
+    const shipX = lerp(380, 1300, ease(prog(lt, .6, p1 - sc.start + 1.5)));
+    r += `<g transform="translate(${shipX},1260)">
+      <path d="M-260,0 L240,0 L200,90 L-230,90 Z" fill="#5d6670" stroke="${INK}" stroke-width="7"/>
+      <rect x="-150" y="-70" width="240" height="70" fill="#7b858f" stroke="${INK}" stroke-width="6"/>
+      <rect x="-60" y="-160" width="40" height="90" fill="#4a525a" stroke="${INK}" stroke-width="5"/><rect x="20" y="-150" width="40" height="80" fill="#4a525a" stroke="${INK}" stroke-width="5"/>
+      <path d="M-200,-30 h-90 M100,-30 h120" stroke="${INK}" stroke-width="12"/>
+      ${person({ x: -200, y: -10, s: .6, coat: '#262626', hat: 'fez', beard: '#555', mood: 'sad', t: lt, seed: 20, armR: -70 + Math.sin(lt * 6) * 20 })}</g>`;
+    // Republic flag rising
+    const fk = easeOut(prog(t, p1, 1.2));
+    if (fk > 0) r += `<g transform="translate(0,${lerp(500, 0, fk)})">${crescentFlag(400, 450, 1.3, lt * 3, '#e30a17')}</g>
+      <g opacity="${fk}"><rect x="140" y="1000" width="800" height="150" rx="20" fill="rgba(30,20,30,.75)"/>
+      <text x="540" y="1060" font-size="50" text-anchor="middle" fill="#ffe8c0">REPUBLIC OF TURKEY</text><text x="540" y="1125" font-size="50" text-anchor="middle" fill="#fff">1923</text></g>`;
+    // final dark moral
+    const dk = prog(t, p2, .8);
+    if (dk > 0) r += `<rect width="${W}" height="${H}" fill="rgba(15,10,12,${.78 * dk})"/>`;
+    r += badge(t < p1 ? '1922' : '1923', prog(lt, .2, 1) * (1 - dk));
+    const outro = prog(t, sc.end - .2, 1);
+    if (outro > 0) r += `<g opacity="${outro}"><text x="540" y="700" font-size="70" text-anchor="middle" fill="#f7d29a">1299 – 1922</text><text x="540" y="790" font-size="54" text-anchor="middle" fill="#fff">623 years of empire</text></g>`;
+    return r;
+  },
+};
+
+function sectionTitle(a, b, t, s, e) {
+  const k = prog(t, s, .4) * (1 - prog(t, e + .8, .5));
+  if (k <= 0) return '';
+  return `<g transform="translate(540,${lerp(380, 500, easeOut(k))})" opacity="${k}">
+    <rect x="-380" y="-100" width="760" height="190" rx="26" fill="rgba(42,31,26,.85)" stroke="#f7d29a" stroke-width="6"/>
+    <text y="-22" text-anchor="middle" font-size="54" fill="#f7d29a">${a}</text>
+    <text y="60" text-anchor="middle" font-size="84" fill="#fff">${b}</text></g>`;
+}
+
+// ---------- captions ----------
+function captions(t) {
+  for (const sc of TL.scenes) for (const ph of sc.phrases) {
+    if (t < ph.start - .05 || t > ph.end + .15) continue;
+    const ws = ph.words;
+    let i = ws.findIndex((w, j) => t >= w.s && (j === ws.length - 1 || t < ws[j + 1].s));
+    if (i < 0) i = 0;
+    // group into chunks of up to 3 words, break after punctuation
+    const groups = []; let cur = [];
+    ws.forEach((w, j) => { cur.push(j); if (cur.length === 3 || /[,.:?!"]$/.test(w.w)) { groups.push(cur); cur = []; } });
+    if (cur.length) groups.push(cur);
+    const g = groups.find(gr => gr.includes(i));
+    const pop = back(clamp((t - ws[g[0]].s) / .18));
+    const txt = g.map(j => `<tspan fill="${j === i ? '#ffd34d' : '#ffffff'}">${esc(ws[j].w)}</tspan>`).join(' ');
+    const len = g.map(j => ws[j].w).join(' ').length;
+    const fs = Math.min(112, 1500 / Math.max(len, 8));
+    return `<g transform="translate(540,1430) scale(${lerp(.7, 1, pop)})"><text text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${fs}" stroke="${INK}" stroke-width="${fs * .2}" stroke-linejoin="round" paint-order="stroke" style="font-family:Nunito">${txt}</text></g>`;
+  }
+  return '';
+}
+
+function render(t) {
+  const sc = TL.scenes.find(s => t >= s.start && t < s.end) || (t < TL.scenes[0].start ? TL.scenes[0] : TL.scenes[TL.scenes.length - 1]);
+  let r = SCENES[sc.id](t, sc);
+  // transition: quick fade from black at scene start
+  const fin = clamp((t - sc.start) / .25);
+  if (fin < 1) r += `<rect width="${W}" height="${H}" fill="#000" opacity="${1 - fin}"/>`;
+  r += captions(t);
+  // end fade
+  const fo = clamp((t - (TL.duration - .6)) / .6);
+  if (fo > 0) r += `<rect width="${W}" height="${H}" fill="#000" opacity="${fo}"/>`;
+  document.getElementById('v').innerHTML = r;
+}
+window.setup = (tl) => { TL = tl; TL.scenes[0].start = 0; for (let i = 1; i < TL.scenes.length; i++) TL.scenes[i].start = TL.scenes[i - 1].end; };
+window.render = render;
+</script></body></html>

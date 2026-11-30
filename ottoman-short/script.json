@@ -1,0 +1,34 @@
+{
+  "title": "Why the Ottoman Empire Fell",
+  "scenes": [
+    {"id": "vienna", "phrases": [
+      {"say": "In sixteen eighty-three, the Ottoman army stood at the gates of Vienna.", "show": "In 1683, the Ottoman army stood at the gates of Vienna."},
+      {"say": "Less than two hundred and forty years later, the empire was gone.", "show": "Less than 240 years later, the empire was gone."},
+      {"say": "So why did it fall?", "show": "So why did it fall?"}
+    ]},
+    {"id": "janissary", "phrases": [
+      {"say": "Reason one: the army.", "show": "Reason one: the army."},
+      {"say": "The Janissaries, once the finest soldiers in the world, became a powerful elite that hated change.", "show": "The Janissaries, once the finest soldiers in the world, became a powerful elite that hated change."},
+      {"say": "When they wanted to rebel, they flipped over their soup pots.", "show": "When they wanted to rebel, they flipped over their soup pots."},
+      {"say": "And when Sultan Selim the Third tried to modernize the army, they overthrew him.", "show": "And when Sultan Selim III tried to modernize the army, they overthrew him."}
+    ]},
+    {"id": "debt", "phrases": [
+      {"say": "Reason two: money.", "show": "Reason two: money."},
+      {"say": "Trade moved to the oceans, Europe built factories, and the empire borrowed to keep up.", "show": "Trade moved to the oceans, Europe built factories, and the empire borrowed to keep up."},
+      {"say": "In eighteen seventy-five, it went bankrupt, and European creditors took over its taxes.", "show": "In 1875, it went bankrupt, and European creditors took over its taxes."}
+    ]},
+    {"id": "map", "phrases": [
+      {"say": "Reason three: nationalism.", "show": "Reason three: nationalism."},
+      {"say": "Greeks, Serbs, Bulgarians and Arabs wanted nations of their own.", "show": "Greeks, Serbs, Bulgarians and Arabs wanted nations of their own."},
+      {"say": "Europe called it the sick man of Europe.", "show": "Europe called it \"the sick man of Europe.\""}
+    ]},
+    {"id": "war", "phrases": [
+      {"say": "Then, in nineteen fourteen, it joined the First World War, on the losing side.", "show": "Then, in 1914, it joined the First World War, on the losing side."}
+    ]},
+    {"id": "end", "phrases": [
+      {"say": "In nineteen twenty-two, the last sultan quietly left Istanbul on a British warship.", "show": "In 1922, the last sultan quietly left Istanbul on a British warship."},
+      {"say": "A year later, the Republic of Turkey was born.", "show": "A year later, the Republic of Turkey was born."},
+      {"say": "Empires rarely die in one battle. They die from problems nobody fixes in time.", "show": "Empires rarely die in one battle. They die from problems nobody fixes in time."}
+    ]}
+  ]
+}
