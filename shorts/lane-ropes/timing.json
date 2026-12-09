@@ -1,0 +1,260 @@
+{
+ "fps": 30,
+ "captions": [
+  [
+   0.25,
+   "Ever noticed"
+  ],
+  [
+   0.93,
+   "that swimming"
+  ],
+  [
+   1.61,
+   "lane ropes"
+  ],
+  [
+   2.29,
+   "spin?"
+  ],
+  [
+   2.93,
+   "It's not"
+  ],
+  [
+   3.61,
+   "decoration."
+  ],
+  [
+   4.25,
+   "Every swimmer"
+  ],
+  [
+   4.93,
+   "pushes water."
+  ],
+  [
+   5.91,
+   "And that water"
+  ],
+  [
+   6.93,
+   "makes waves."
+  ],
+  [
+   7.91,
+   "With a"
+  ],
+  [
+   8.59,
+   "normal rope,"
+  ],
+  [
+   9.27,
+   "those waves"
+  ],
+  [
+   9.95,
+   "roll straight"
+  ],
+  [
+   10.63,
+   "into the"
+  ],
+  [
+   11.31,
+   "next lane..."
+  ],
+  [
+   12.74,
+   "and slam"
+  ],
+  [
+   13.42,
+   "into your face"
+  ],
+  [
+   14.44,
+   "mid-race."
+  ],
+  [
+   15.08,
+   "Then they"
+  ],
+  [
+   15.76,
+   "bounce off"
+  ],
+  [
+   16.44,
+   "the wall"
+  ],
+  [
+   17.12,
+   "and come back"
+  ],
+  [
+   18.14,
+   "for round two."
+  ],
+  [
+   19.46,
+   "So in 1967,"
+  ],
+  [
+   20.48,
+   "swimmer"
+  ],
+  [
+   20.82,
+   "Adolph Kiefer"
+  ],
+  [
+   21.5,
+   "patented floats"
+  ],
+  [
+   22.18,
+   "full of holes"
+  ],
+  [
+   23.2,
+   "that break"
+  ],
+  [
+   23.88,
+   "waves apart."
+  ],
+  [
+   24.86,
+   "A few"
+  ],
+  [
+   25.54,
+   "years later,"
+  ],
+  [
+   26.22,
+   "someone"
+  ],
+  [
+   26.56,
+   "made them spin."
+  ],
+  [
+   27.88,
+   "Now when"
+  ],
+  [
+   28.56,
+   "a wave hits,"
+  ],
+  [
+   29.58,
+   "the discs turn..."
+  ],
+  [
+   31.35,
+   "and part of"
+  ],
+  [
+   32.37,
+   "the wave's energy"
+  ],
+  [
+   33.39,
+   "goes into"
+  ],
+  [
+   34.07,
+   "the spin."
+  ],
+  [
+   35.05,
+   "So the"
+  ],
+  [
+   35.73,
+   "next lane"
+  ],
+  [
+   36.41,
+   "stays much calmer."
+  ],
+  [
+   37.73,
+   "Next time"
+  ],
+  [
+   38.41,
+   "you see them"
+  ],
+  [
+   39.43,
+   "spin..."
+  ],
+  [
+   40.22,
+   "they're eating"
+  ],
+  [
+   40.9,
+   "waves."
+  ]
+ ],
+ "sentences": [
+  [
+   0.25,
+   2.93
+  ],
+  [
+   2.93,
+   4.25
+  ],
+  [
+   4.25,
+   5.91
+  ],
+  [
+   5.91,
+   7.91
+  ],
+  [
+   7.91,
+   12.74
+  ],
+  [
+   12.74,
+   15.08
+  ],
+  [
+   15.08,
+   19.46
+  ],
+  [
+   19.46,
+   24.86
+  ],
+  [
+   24.86,
+   27.88
+  ],
+  [
+   27.88,
+   31.35
+  ],
+  [
+   31.35,
+   35.05
+  ],
+  [
+   35.05,
+   37.73
+  ],
+  [
+   37.73,
+   41.54
+  ]
+ ],
+ "end": 42.54
+}
