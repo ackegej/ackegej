@@ -1,0 +1,28 @@
+{
+  "name": "P15 40x12 black background",
+  "label": {
+    "widthMm": 40,
+    "heightMm": 12,
+    "widthPx": 320,
+    "heightPx": 96
+  },
+  "elements": [
+    {
+      "id": "black-background",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 96,
+      "rotation": 0,
+      "props": {
+        "shapeType": "rect",
+        "fill": "#000000",
+        "stroke": "transparent",
+        "strokeWidth": 0
+      }
+    }
+  ],
+  "createdAt": 1797447514923,
+  "updatedAt": 1797447514923
+}

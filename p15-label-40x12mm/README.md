@@ -45,3 +45,12 @@ To change the corner roundness or line thickness, edit `RADIUS`, `STROKE` and
 - Export with **File › Save As › PNG**, then import it in the printer app.
   If the app asks for the label size, choose 40×12 mm. Rotate 90° only if
   the print comes out sideways.
+
+## Thermoprint web editor (tomladder.github.io/thermoprint)
+Label files in the `thermoprint/` folder (40×12 mm, 320×96 px at 8 px/mm):
+- `P15_40x12mm_black_background.json`: a full black rectangle covering the label.
+- `P15_40x12mm_black_background_rounded.json`: a black background with rounded corners
+  (an embedded image, because the app's rectangles can't have rounded corners).
+
+To use one, open the **Library** in the left dock, click **Import**, and choose the .json file.
+Add text on top and set its color to white (`#ffffff`).
