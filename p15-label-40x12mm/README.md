@@ -21,12 +21,22 @@
   `C:\Program Files\Adobe\Adobe Photoshop CS6 (64 Bit)\Presets\Scripts\`
   and restart Photoshop. It then appears under **File › Scripts**.
 
-The new document has guides for the 1 mm safe area and the center lines,
-plus an empty "Design" layer.
+The new document has guides for the 1 mm safe area and the center lines, and these layers:
+- **Rounded frame**: a black outline with rounded corners (on).
+- **Black background**: a filled rounded shape. It's hidden; click its eye
+  icon for white-on-black stickers.
+- **Design**: an empty layer for your text and graphics.
+
+The rounded shape is also saved in the **Paths** panel as "Rounded label shape".
+To change the corner roundness or line thickness, edit `RADIUS`, `STROKE` and
+`INSET` at the top of the .jsx in Notepad.
 
 ## Reference images
 - `P15_40x12mm_template_203ppi.png`: an exact 320×96 overlay. Put it on top
   as a layer and set the layer to *Multiply*, or hide it before you export.
+- `P15_40x12mm_rounded_frame.png`: a ready-made rounded black frame (transparent inside).
+- `P15_40x12mm_rounded_black_bg.png`: a ready-made black rounded background.
+  Drag either one into your design. Both are exactly 320×96 px, so they line up.
 - `P15_40x12mm_template_preview.png`: an enlarged preview of the layout.
 
 ## Tips for clean thermal prints
