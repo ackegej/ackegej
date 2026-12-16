@@ -1,0 +1,37 @@
+# P15 label printer – 40 × 12 mm sticker preset (Photoshop CS6)
+
+| Setting      | Value                                 |
+|--------------|---------------------------------------|
+| Label size   | 40 × 12 mm (landscape)                |
+| Resolution   | 203 ppi (the P15's print head is 203 dpi) |
+| Pixel size   | **320 × 96 px**                       |
+| Color mode   | Grayscale (the printer only prints black) |
+| Safe area    | 1 mm (8 px) from every edge           |
+
+## Option A: save it as a New Document preset (once)
+1. In Photoshop, go to **File › New…**
+2. Set Width **40 mm**, Height **12 mm**, Resolution **203 pixels/inch**,
+   Color Mode **Grayscale**, Background **White**.
+3. Click **Save Preset…**, name it `P15 40x12mm`, then click OK.
+4. Next time, just pick **P15 40x12mm** from the *Preset* dropdown.
+
+## Option B: one-click script (also adds guides)
+- **File › Scripts › Browse…** → choose `P15_40x12mm_New_Label.jsx`.
+- To have it always in the menu, copy the .jsx into
+  `C:\Program Files\Adobe\Adobe Photoshop CS6 (64 Bit)\Presets\Scripts\`
+  and restart Photoshop. It then appears under **File › Scripts**.
+
+The new document has guides for the 1 mm safe area and the center lines,
+plus an empty "Design" layer.
+
+## Reference images
+- `P15_40x12mm_template_203ppi.png`: an exact 320×96 overlay. Put it on top
+  as a layer and set the layer to *Multiply*, or hide it before you export.
+- `P15_40x12mm_template_preview.png`: an enlarged preview of the layout.
+
+## Tips for clean thermal prints
+- Use pure black on white. Gray tones get dithered into dots.
+- Keep text at least ~6 pt and lines at least 2 px thick.
+- Export with **File › Save As › PNG**, then import it in the printer app.
+  If the app asks for the label size, choose 40×12 mm. Rotate 90° only if
+  the print comes out sideways.
