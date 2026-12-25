@@ -78,8 +78,8 @@ FILTERS
 Save this as ~/videos/ten-steps/shots.json (update it if a cut moves):
 ```json
 [
-{"start": 1, "end": 81, "look": "day", "strength": 0.7},
-{"start": 82, "end": 140, "look": "day", "strength": 0.7},
+{"start": 1, "end": 83, "look": "day", "strength": 0.7},
+{"start": 84, "end": 140, "look": "day", "strength": 0.7},
 {"start": 141, "end": 190, "look": "day", "strength": 0.6},
 {"start": 191, "end": 220, "look": "golden", "strength": 0.7},
 {"start": 221, "end": 266, "look": "day", "strength": 0.7},
@@ -89,8 +89,8 @@ Save this as ~/videos/ten-steps/shots.json (update it if a cut moves):
 {"start": 533, "end": 596, "look": "day", "strength": 0.7},
 {"start": 597, "end": 656, "look": "day", "strength": 0.7},
 {"start": 657, "end": 694, "look": "day", "strength": 0.7},
-{"start": 695, "end": 793, "look": "day", "strength": 0.7},
-{"start": 794, "end": 896, "look": "day", "strength": 0.7},
+{"start": 695, "end": 791, "look": "day", "strength": 0.7},
+{"start": 792, "end": 896, "look": "day", "strength": 0.7},
 {"start": 897, "end": 948, "look": "day", "strength": 0.7},
 {"start": 949, "end": 994, "look": "day", "strength": 0.7},
 {"start": 995, "end": 1098, "look": "day", "strength": 0.7},
@@ -112,8 +112,8 @@ Save this as ~/videos/ten-steps/shots.json (update it if a cut moves):
 ## SHOTS (28, start and end in seconds)
 
 HOOK
-1. 0.00-2.70 | VOICE: This boy counted the same ten steps every day. | START IN MOTION, no fade in: the boy hops down ten wide stone steps to the river, one hop per step, and touches each with his chalk. Camera follows low and fast. All ten steps readable in one view.
-2. 2.70-4.65 | VOICE: This morning… four were missing. | Same place, next day. He hops down and stops hard on step six: his shoe is at the edge of the water. On "missing" his eyes go wide. Dark water where four steps should be.
+1. 0.00-2.77 | VOICE: This boy counted the same ten steps every day. | START IN MOTION, no fade in: the boy hops down ten wide stone steps to the river, one hop per step, and touches each with his chalk. Camera follows low and fast. All ten steps readable in one view.
+2. 2.77-4.65 | VOICE: This morning… four were missing. | Same place, next day. He hops down and stops hard on step six: his shoe is at the edge of the water. On "missing" his eyes go wide. Dark water where four steps should be.
 3. 4.65-6.35 | VOICE: And by sunset, the whole town | High wide view of the lively little town: people, smoke from chimneys, church tower, bridge, river. Sunny and peaceful. Slow push-in.
 4. 6.35-7.35 | VOICE: would be gone. | MATCH CUT, exactly the same camera: only water in sunset light, and the top of the church tower. No people. A one-second look into the future.
 
@@ -129,8 +129,8 @@ THE CLUE
 11. 21.85-23.15 | VOICE: Then he understood. | Fast push-in on his face, the moving water reflected in his glasses.
 
 THE TRUTH
-12. 23.15-26.42 | VOICE: Far down the valley, half a mountain had fallen into the river. | Epic wide: a mountain with a huge fresh scar, rocks and broken trees block the whole valley like a wall, dust still in the air. No people there.
-13. 26.42-29.85 | VOICE: The water couldn't get out. So it was coming back… for the town. | High view along the valley: water collects behind the rocks and creeps back up the river. On "for the town" (28.99) the camera flies over it and finds the tiny town at the end.
+12. 23.15-26.38 | VOICE: Far down the valley, half a mountain had fallen into the river. | Epic wide: a mountain with a huge fresh scar, rocks and broken trees block the whole valley like a wall, dust still in the air. No people there.
+13. 26.38-29.85 | VOICE: The water couldn't get out. So it was coming back… for the town. | High view along the valley: water collects behind the rocks and creeps back up the river. On "for the town" (28.99) the camera flies over it and finds the tiny town at the end.
 
 THE WARNING
 14. 29.85-31.60 | VOICE: Four steps. Three. | Straight down on the steps. On "Four" (29.99) and on "Three" (30.88) the water swallows one more step.
