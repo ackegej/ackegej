@@ -7,3 +7,5 @@ Measured on 4 finished frames: 71-98% of the picture was blue. Causes: "blue-pur
 - Also wanted: more detail, richer sets, effects, more animation, more shots (about 45).
 ## Tallest Tower
 Jade garden, terracotta city, magenta sunset, amber roots underground, golden-pink morning, olive-copper storm, cream-and-tomato spaghetti kitchen, peach ending with fireworks.
+## Summer Snow
+Use grade3.py and the same detail, effects and animation rules as Tallest Tower (user likes them), with its own palettes: lime summer village under white-pink ash, candle amber, steaming turquoise fountain, crimson mountain night, orange soda close-up, lava red and gold chase, calm lavender-peach ending. Needs a "lava" look added to grade3.py.
