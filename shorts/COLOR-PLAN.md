@@ -9,3 +9,8 @@ Measured on 4 finished frames: 71-98% of the picture was blue. Causes: "blue-pur
 Jade garden, terracotta city, magenta sunset, amber roots underground, golden-pink morning, olive-copper storm, cream-and-tomato spaghetti kitchen, peach ending with fireworks.
 ## Summer Snow
 Use grade3.py and the same detail, effects and animation rules as Tallest Tower (user likes them), with its own palettes: lime summer village under white-pink ash, candle amber, steaming turquoise fountain, crimson mountain night, orange soda close-up, lava red and gold chase, calm lavender-peach ending. Needs a "lava" look added to grade3.py.
+## Story rules from now on (user feedback)
+Not another race, challenge, "why did it happen" or "only a kid noticed". No joke-only endings. Before showing a script, check: can the story be told in one sentence, does each event cause the next, does the last line solve the problem from the first line, would anyone comment "bruh, what did I just watch"?
+Dropped: thief and grandma ("You're late"), already on YouTube.
+## The Statue
+Sunny apricot market square, plaster white hero as the calm center, olive rain, violet-plum lantern night, rose-gold morning with flowers, bright yellow day ten, warm single lantern ending. Use grade4.py looks or new ones, blue under 20%.
