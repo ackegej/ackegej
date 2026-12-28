@@ -11,3 +11,15 @@ Measured (average): 23% blue, 42% warm, 11% green; shadows R-B +17, lights +30; 
 8. Short signs of 1-3 words explain things without voice (ODDS, SOLD, JUDGE). Use a few, spelled correctly.
 9. Crowd: hundreds of small flat heads, varied colors.
 10. Captions: 1-2 words, white, bold, black outline, about 70% height.
+
+# Look notes from reference video 6 (town without traffic lights, 30 frames)
+Measured: 14% blue, 28% warm, shadows R-B +32, lights +41, detail 3.15.
+1. TWO LIGHT WORLDS TELL THE STORY: before = clear daylight, grey asphalt. After = golden sunset, orange brick. Same town, new feeling.
+2. Sunset recipe: low sun, cream-yellow sky, orange light, PLUM shadows. Long building shadows across the ground, the hero stands in the sunny gap.
+3. Motion blur on fast cars and whip pans, faces sharp when they talk. Use it only in fast shots and test the render time.
+4. Transition: he leans over a small town model, the camera dives into it and lands on the real street.
+5. Big heights change: face close-up, street level behind a car, high top view.
+6. Physical joke instead of explanation: the traffic light explodes as red, yellow and green fireworks.
+7. Hero has one signal color nobody else wears (orange scarf), so he is found even when tiny.
+8. Same place seen again later shows the change.
+9. Do better than this one: it repeats characters (yellow-haired twins, same grannies). Ours are all different.
